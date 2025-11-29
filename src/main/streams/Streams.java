@@ -154,8 +154,9 @@ public interface Streams {
      * @return instance of the {@link Streams} interface
      */
     static Streams getInstance() {
-        throw new UnsupportedOperationException("Unimplemented method 'getInstance()' "
-            + "in interface 'Streams'. Create an implementation class and return.");
+        // throw new UnsupportedOperationException("Unimplemented method 'getInstance()' "
+        //     + "in interface 'Streams'. Create an implementation class and return.");
+        return StreamsImpl.getInstance();
     }
 
     /**
