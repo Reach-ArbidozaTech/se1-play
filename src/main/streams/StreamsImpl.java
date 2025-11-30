@@ -59,10 +59,12 @@ public class StreamsImpl implements Streams{
                     .toList();
     }
 	@Override
-	public List<String> sortedNames(List<String> names, int limit) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'sortedNames'");
-	}
+    public List<String> sortedNames(List<String> names, int limit) {
+        return names.stream()
+                    .sorted()
+                    .limit(limit)
+                    .toList();
+    }
 	@Override
 	public List<String> sortedNamesByLength(List<String> names) {
 		// TODO Auto-generated method stub
