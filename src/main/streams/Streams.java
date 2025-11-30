@@ -147,21 +147,20 @@ public interface Streams {
      */
     List<Order> sortOrdersByValue(List<Order> orders);
 
-
     /**
-     * Static getter that returns an instance that implements the {@link Streams}
-     * interface.
-     * @return instance of the {@link Streams} interface
+     * Static getter method that returns an instance of an implementation class of
+     * the {@link Streams} interface.
+     * @return instance of an implementation class of the {@link Streams} interface
      */
-    static Streams getInstance() {
-        // throw new UnsupportedOperationException("Unimplemented method 'getInstance()' "
-        //     + "in interface 'Streams'. Create an implementation class and return.");
-        return StreamsImpl.getInstance();
-    }
-
+     static Streams getInstance() {
+    //     throw new UnsupportedOperationException("Unimplemented method 'getInstance()' "
+    //         + "in interface 'Streams'. Create an implementation class and return.");
+         // return new StreamsImpl();
+         return StreamsImpl.getInstance();
+     }
     /**
-     * Factory method that creates an instance of the {@link Runner} interface.
-     * @param numbers instance of the {@link Numbers} interface used by the runner
+     * Factory method that creates instance of the {@link Runner} interface.
+     * @param streams instance of the {@link Streams} interface used by the runner
      * @return instance of the {@link Runner} interface
      */
     static Runner createRunner(Streams streams) {

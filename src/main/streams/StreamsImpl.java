@@ -2,8 +2,9 @@ package streams;
 
 import java.util.List;
 import java.util.stream.Stream;
+import java.util.Random;
 
-class StreamsImpl implements Streams{
+public class StreamsImpl implements Streams{
 	
 	private static Streams instance = null;
 
@@ -18,11 +19,14 @@ class StreamsImpl implements Streams{
 		}
 		return instance;
 	}
+		private final Random rand = new Random();
+
 	@Override
 	public Stream<Integer> tenRandomNumbers() {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'tenRandomNumbers'");
-	}
+		return rand.ints(0, 1000)
+				.limit(10)
+				.boxed();
+		}
 	@Override
 	public Stream<Integer> tenEvenRandomNumbers() {
 		// TODO Auto-generated method stub
