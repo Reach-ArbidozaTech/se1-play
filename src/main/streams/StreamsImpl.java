@@ -1,5 +1,6 @@
 package streams;
 
+import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Stream;
 import java.util.Random;
@@ -66,10 +67,14 @@ public class StreamsImpl implements Streams{
                     .toList();
     }
 	@Override
-	public List<String> sortedNamesByLength(List<String> names) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'sortedNamesByLength'");
-	}
+    public List<String> sortedNamesByLength(List<String> names) {
+        return names.stream()
+                    .sorted(
+                        Comparator.comparingInt(String::length)
+                                  .thenComparing(Comparator.naturalOrder())
+                    )
+                    .toList();
+    }
 	@Override
 	public long calculateOrderValue(List<Order> orders) {
 		// TODO Auto-generated method stub
