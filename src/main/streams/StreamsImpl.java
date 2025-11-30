@@ -28,10 +28,12 @@ public class StreamsImpl implements Streams{
 				.boxed();
 		}
 	@Override
-	public Stream<Integer> tenEvenRandomNumbers() {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'tenEvenRandomNumbers'");
-	}
+    public Stream<Integer> tenEvenRandomNumbers() {
+        return rand.ints(0, 1000)
+                   .map(n -> n - (n % 2))   // make even
+                   .limit(10)
+                   .boxed();
+    }
 	@Override
 	public Stream<Integer> tenSortedEvenRandomNumbers() {
 		// TODO Auto-generated method stub
