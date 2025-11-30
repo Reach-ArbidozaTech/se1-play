@@ -40,10 +40,18 @@ public class StreamsImpl implements Streams{
                 .sorted();
     }
 	@Override
-	public List<Integer> filteredNumbers(String filter, int limit) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'filteredNumbers'");
-	}
+    public List<Integer> filteredNumbers(String filter, int limit) {
+        var fn = Streams.filterFunctions.get(filter);
+        if (fn == null) {
+            throw new IllegalArgumentException("Unknown filter: " + filter);
+        }
+
+        return rand.ints(0, 1000)
+                   .boxed()
+                   .filter(fn::apply)
+                   .limit(limit)
+                   .toList();
+    }
 	@Override
 	public List<String> filteredNames(List<String> names, String regex) {
 		// TODO Auto-generated method stub
