@@ -53,10 +53,11 @@ public class StreamsImpl implements Streams{
                    .toList();
     }
 	@Override
-	public List<String> filteredNames(List<String> names, String regex) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'filteredNames'");
-	}
+    public List<String> filteredNames(List<String> names, String regex) {
+        return names.stream()
+                    .filter(n -> n.matches(regex))
+                    .toList();
+    }
 	@Override
 	public List<String> sortedNames(List<String> names, int limit) {
 		// TODO Auto-generated method stub
