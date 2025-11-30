@@ -76,10 +76,11 @@ public class StreamsImpl implements Streams{
                     .toList();
     }
 	@Override
-	public long calculateOrderValue(List<Order> orders) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'calculateOrderValue'");
-	}
+    public long calculateOrderValue(List<Order> orders) {
+        return orders.stream()
+                     .mapToLong(o -> o.units() * o.unitPrice())
+                     .sum();
+    }
 	@Override
 	public List<Order> sortOrdersByValue(List<Order> orders) {
 		// TODO Auto-generated method stub
