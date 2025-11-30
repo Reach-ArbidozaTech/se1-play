@@ -82,8 +82,13 @@ public class StreamsImpl implements Streams{
                      .sum();
     }
 	@Override
-	public List<Order> sortOrdersByValue(List<Order> orders) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'sortOrdersByValue'");
+    public List<Order> sortOrdersByValue(List<Order> orders) {
+        return orders.stream()
+                     .sorted(
+                         Comparator
+                             .comparingLong((Order o) -> o.units() * o.unitPrice())
+                             .reversed()
+                     )
+                     .toList();
+    	}
 	}
-}
