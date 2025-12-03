@@ -20,3 +20,4 @@
 ### Security
 - Implemented rate limiting on login attempts to prevent brute force attacks
 - Updated bcrypt library to address potential vulnerability (CVE-2024-XXXX)
+- Änderung wird gespeichert
