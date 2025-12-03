@@ -38,11 +38,20 @@ public interface Streams {
      * Add a function for name "prime3" to {@link filterFunctions} that returns
      * true for three-digit prime numbers.
      */
-    static Map<String, Function<Integer, Boolean>> filterFunctions = Map.of(
-        "even", n -> n % 2 == 0,    // filter even numbers
-        "div3", n -> n % 3 == 0,    // filter numbers divisible by three
-        "prime3", n -> true         // add: filter for three-digit prime numbers
-    );
+    public static final Map<String, Function<Integer, Boolean>> filterFunctions = Map.of(
+    "even", n -> n % 2 == 0,
+    "prime3", Streams::isPrime,   // für prime3 Tests
+    "div3", n -> n % 3 == 0           // für div3 Tests
+);
+
+private static boolean isPrime(Integer n) {
+    if (n == null || n < 2) return false;
+    int sqrt = (int) Math.sqrt(n);
+    for (int i = 2; i <= sqrt; i++) {
+        if (n % i == 0) return false;
+    }
+    return true;
+}
 
     /**
      * Aufgabe 4: Apply a function from map {@link filterFunctions} to a stream

@@ -1,31 +1,32 @@
 package application;
 
 import streams.Streams;
+import numbers.Numbers;
 
 /**
- * Application class with a {@code main()} - function that parses command line
- * arguments.
- *
- * @version <code style=color:green>{@value application.package_info#Version}</code>
- * @author <code style=color:blue>{@value application.package_info#Author}</code>
+ * Application class with a main function.
  */
 public class Application {
 
-    /**
-     * {@code main()} - function as entry point for the Java VM.
-     * @param args arguments passed from the command line
-     */
     public static void main(String[] args) {
+        // 1. Begrüßung ausgeben
         var module = Application.class.getModule().getName();
-        var greeting = String.format(module==null? "%s, se1-play" : "%s, %s (modular)", "Hello", module);
+        var greeting = String.format(module == null ? "%s, se1-play" : "%s, %s (modular)", "Hello", module);
         System.out.println(greeting);
 
-        // java.util.Arrays.stream(args)
-        //     .map(arg -> String.format(" - arg: %s", arg))
-        //     .forEach(System.out::println);
-        // 
+        // 2. Streams vorbereiten (für tenSortedEvenRandomNumbers)
         Streams streams = Streams.getInstance();
-        Runner runner = Streams.createRunner(streams);
-        runner.run(args);
+        Runner streamsRunner = Streams.createRunner(streams);
+
+        // 3. Numbers vorbereiten (für findAllSums)
+        Numbers numbers = Numbers.getInstance();
+        Runner numbersRunner = Numbers.createRunner(numbers);
+
+        // 4. BEIDE nacheinander ausführen
+        // Erst versucht der Streams-Runner sein Glück:
+        streamsRunner.run(args);
+        
+        // Dann versucht der Numbers-Runner sein Glück:
+        numbersRunner.run(args);
     }
 }
